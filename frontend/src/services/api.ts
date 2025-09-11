@@ -16,6 +16,24 @@ api.interceptors.request.use((config) => {
   return config;
 });
 
+// Handle banned user responses
+api.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    if (error.response?.status === 403 && 
+        error.response?.data?.message?.includes('banned')) {
+      // Only auto-redirect if this is NOT a login request
+      if (!error.config.url?.endsWith('/auth/login')) {
+        // Clear local storage and redirect to login for protected routes
+        localStorage.removeItem('token');
+        localStorage.removeItem('user');
+        window.location.href = '/login';
+      }
+    }
+    return Promise.reject(error);
+  }
+);
+
 // Auth services
 export const authService = {
   register: async (userData: RegisterFormData): Promise<AuthResponse> => {

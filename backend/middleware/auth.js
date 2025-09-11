@@ -18,6 +18,14 @@ const protect = async (req, res, next) => {
       // Get user from the token
       req.user = await User.findById(decoded.id).select('-password');
 
+      // Check if user is banned
+      if (req.user.status === 'banned') {
+        return res.status(403).json({ 
+          success: false,
+          message: 'Your account has been banned. Please contact administrator.' 
+        });
+      }
+
       next();
     } catch (error) {
       console.error(error);

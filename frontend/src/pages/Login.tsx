@@ -32,7 +32,9 @@ const Login: React.FC = () => {
       await login(formData);
       navigate('/dashboard');
     } catch (error: any) {
-      setError(error.response?.data?.message || 'Login failed');
+      const errorMessage = error.response?.data?.message || 'Login failed';
+      setError(errorMessage);
+      console.error('Login error:', error);
     }
   };
 
@@ -43,7 +45,17 @@ const Login: React.FC = () => {
           <h2 className="form-title">Login to JobSphere</h2>
           
           {error && (
-            <div className="error-message" style={{ textAlign: 'center', marginBottom: '1rem' }}>
+            <div className="error-message" style={{ 
+              textAlign: 'center', 
+              marginBottom: '1rem',
+              backgroundColor: '#f8d7da',
+              color: '#721c24',
+              border: '1px solid #f5c6cb',
+              borderRadius: '5px',
+              padding: '10px',
+              fontSize: '14px',
+              fontWeight: '500'
+            }}>
               {error}
             </div>
           )}

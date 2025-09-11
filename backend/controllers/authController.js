@@ -101,6 +101,14 @@ const loginUser = async (req, res) => {
     const user = await User.findOne({ email });
 
     if (user && (await user.matchPassword(password))) {
+      // Check if user is banned
+      if (user.status === 'banned') {
+        return res.status(403).json({ 
+          success: false,
+          message: 'Your account has been banned. Please contact administrator.' 
+        });
+      }
+
       res.json({
         success: true,
         data: {
